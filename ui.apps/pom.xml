@@ -15,10 +15,17 @@
     <name>Assessment - UI Apps</name>
 
     <dependencies>
+        <!--
+            Compile-time dependency so Maven resolves the bundle artifact
+            before this module builds. The bundle is NOT embedded here —
+            APPLICATION packages cannot contain OSGi bundles/configurations.
+            Embedding is done exclusively in the 'all' container package.
+        -->
         <dependency>
             <groupId>com.assessment</groupId>
             <artifactId>assessment.core</artifactId>
             <version>${project.version}</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 
@@ -34,13 +41,13 @@
                     <packageType>application</packageType>
                     <name>assessment.ui.apps</name>
                     <allowIndexDefinitions>true</allowIndexDefinitions>
-                    <embeddeds>
-                        <embedded>
-                            <groupId>com.assessment</groupId>
-                            <artifactId>assessment.core</artifactId>
-                            <target>/apps/assessment/install</target>
-                        </embedded>
-                    </embeddeds>
+                    <validatorsSettings>
+                        <jackrabbit-filter>
+                            <options>
+                                <validRoots>/apps/assessment</validRoots>
+                            </options>
+                        </jackrabbit-filter>
+                    </validatorsSettings>
                 </configuration>
             </plugin>
         </plugins>

@@ -1,0 +1,8 @@
+{
+  "tenantId": "default",
+  "apiEndpoint": "https://goweather.xyz/weather/%s",
+  "apiKey": "$[secret:weather.api.key]",
+  "cacheTtlSeconds": 300,
+  "connectTimeoutMs": 5000,
+  "readTimeoutMs": 10000
+}

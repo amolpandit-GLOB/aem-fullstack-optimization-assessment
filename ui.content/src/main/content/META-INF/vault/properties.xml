@@ -2,5 +2,9 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 <properties>
     <comment>Vault properties</comment>
+    <entry key="group">assessment</entry>
+    <entry key="name">assessment.ui.content</entry>
+    <entry key="version">1.0.0-SNAPSHOT</entry>
+    <entry key="packageType">content</entry>
     <entry key="packageFormatVersion">2</entry>
 </properties>

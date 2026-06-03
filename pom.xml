@@ -34,6 +34,17 @@
         <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
         <maven.bundle.plugin.version>5.1.9</maven.bundle.plugin.version>
         <filevault.package.plugin.version>1.3.6</filevault.package.plugin.version>
+        <content.package.plugin.version>1.0.4</content.package.plugin.version>
+        <!-- Test -->
+        <junit.version>5.10.2</junit.version>
+        <mockito.version>5.11.0</mockito.version>
+        <!-- AEM instance connection defaults — override on the command line -->
+        <aem.host>localhost</aem.host>
+        <aem.port>4502</aem.port>
+        <aem.publish.host>localhost</aem.publish.host>
+        <aem.publish.port>4503</aem.publish.port>
+        <sling.user>admin</sling.user>
+        <sling.password>admin</sling.password>
     </properties>
 
     <repositories>
@@ -75,7 +86,119 @@
                     <artifactId>filevault-package-maven-plugin</artifactId>
                     <version>${filevault.package.plugin.version}</version>
                 </plugin>
+                <!-- Adobe content-package-maven-plugin — used by deploy profiles -->
+                <plugin>
+                    <groupId>com.day.jcr.vault</groupId>
+                    <artifactId>content-package-maven-plugin</artifactId>
+                    <version>${content.package.plugin.version}</version>
+                    <configuration>
+                        <username>${sling.user}</username>
+                        <password>${sling.password}</password>
+                        <failOnError>true</failOnError>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
     </build>
+
+    <!-- =========================================================
+         Deployment profiles
+         =========================================================
+
+         autoInstallSinglePackage  — installs all/target/*.zip to author
+         autoInstallSinglePackagePublish — same, to publish
+         autoInstallPackage        — installs ui.apps only (faster iteration)
+
+         Usage examples:
+           mvn -PautoInstallSinglePackage clean install
+           mvn -PautoInstallSinglePackage -Daem.host=myhost -Daem.port=4502 clean install
+    ========================================================= -->
+    <profiles>
+
+        <profile>
+            <id>autoInstallSinglePackage</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.day.jcr.vault</groupId>
+                            <artifactId>content-package-maven-plugin</artifactId>
+                            <configuration>
+                                <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</serviceURL>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>install-package</id>
+                                    <goals>
+                                        <goal>install</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+
+        <profile>
+            <id>autoInstallSinglePackagePublish</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.day.jcr.vault</groupId>
+                            <artifactId>content-package-maven-plugin</artifactId>
+                            <configuration>
+                                <serviceURL>http://${aem.publish.host}:${aem.publish.port}/crx/packmgr/service.jsp</serviceURL>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>install-package-publish</id>
+                                    <goals>
+                                        <goal>install</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+
+        <!-- Faster dev loop: redeploys ui.apps only (no content/config) -->
+        <profile>
+            <id>autoInstallPackage</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.day.jcr.vault</groupId>
+                            <artifactId>content-package-maven-plugin</artifactId>
+                            <configuration>
+                                <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</serviceURL>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>install-package</id>
+                                    <goals>
+                                        <goal>install</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+
+    </profiles>
 </project>

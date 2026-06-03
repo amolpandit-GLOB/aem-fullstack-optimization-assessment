@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.assessment.core.services.impl.WeatherServiceImpl" configuration-policy="require" activate="activate" modified="activate">
+  <property name="tenantId" type="String" value="default"/>
+  <property name="apiEndpoint" type="String" value="https://goweather.xyz/weather/%s"/>
+  <property name="apiKey" type="String" value=""/>
+  <property name="cacheTtlSeconds" type="Integer" value="300"/>
+  <property name="connectTimeoutMs" type="Integer" value="5000"/>
+  <property name="readTimeoutMs" type="Integer" value="10000"/>
+  <service>
+    <provide interface="com.assessment.core.services.WeatherService"/>
+  </service>
+  <implementation class="com.assessment.core.services.impl.WeatherServiceImpl"/>
+</scr:component>
