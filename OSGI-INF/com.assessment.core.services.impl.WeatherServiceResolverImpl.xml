@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.assessment.core.services.impl.WeatherServiceResolverImpl" immediate="true">
+  <service>
+    <provide interface="com.assessment.core.services.WeatherServiceResolver"/>
+  </service>
+  <reference name="WeatherService" cardinality="0..n" policy="dynamic" interface="com.assessment.core.services.WeatherService" bind="bindWeatherService" unbind="unbindWeatherService"/>
+  <implementation class="com.assessment.core.services.impl.WeatherServiceResolverImpl"/>
+</scr:component>

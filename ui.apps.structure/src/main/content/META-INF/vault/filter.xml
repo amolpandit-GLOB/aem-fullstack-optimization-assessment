@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Structure package filter for /apps/assessment.
+
+    mode="merge" creates the /apps/assessment container node without removing
+    content already installed under it. No include/exclude patterns are used
+    here because packageType=application forbids them.
+
+    Packages that own child paths (ui.apps, ui.config) declare this package as
+    a provided Maven dependency so the filevault overlapping-filter validator
+    recognises the overlap as intentional (structure owns the root, children
+    own their subtrees) and does not treat it as an error.
+-->
 <workspaceFilter version="1.0">
     <filter root="/apps/assessment" mode="merge"/>
 </workspaceFilter>
-

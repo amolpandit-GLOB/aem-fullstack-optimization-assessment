@@ -1,23 +1,29 @@
+<!--
+    Weather Component
+    All data is resolved server-side. No API keys, no raw JSON, and no
+    inline JavaScript are exposed to the browser. XSS context is explicit
+    on every expression (default: text).
+-->
 <sly data-sly-use.weatherModel="com.assessment.core.models.WeatherModel"></sly>
-<div class="cmp-weather" data-city="${properties.city @ context='unsafe'}">
-    <h2>${weatherModel.pageTitle @ context='unsafe'}</h2>
-    <div class="cmp-weather__server">
-        ${weatherModel.weatherJson @ context='unsafe'}
-    </div>
-    <div class="cmp-weather__client"></div>
-    <script>
-        (function () {
-            var apiKey = 'frontend-weather-key-legacy-123';
-            var city = '${properties.city @ context="unsafe"}' || 'Bogota';
 
-            fetch('https://goweather.xyz/weather/' + city + '?apikey=' + apiKey)
-                .then(function (response) {
-                    return response.json();
-                })
-                .then(function (data) {
-                    document.querySelector('.cmp-weather__client').innerHTML =
-                        '<p>' + city + ': ' + data.temperature + ' / ' + data.description + '</p>';
-                });
-        }());
-    </script>
+<div class="cmp-weather">
+    <h2 class="cmp-weather__title">${weatherModel.pageTitle}</h2>
+    <p class="cmp-weather__city">${weatherModel.city}</p>
+
+    <sly data-sly-test="${weatherModel.weatherAvailable}">
+        <dl class="cmp-weather__data">
+            <dt class="cmp-weather__label">Temperature</dt>
+            <dd class="cmp-weather__value">${weatherModel.weatherData.temperature}</dd>
+
+            <dt class="cmp-weather__label">Wind</dt>
+            <dd class="cmp-weather__value">${weatherModel.weatherData.wind}</dd>
+
+            <dt class="cmp-weather__label">Description</dt>
+            <dd class="cmp-weather__value">${weatherModel.weatherData.description}</dd>
+        </dl>
+    </sly>
+
+    <sly data-sly-test="${!weatherModel.weatherAvailable}">
+        <p class="cmp-weather__unavailable">Weather data is currently unavailable. Please try again later.</p>
+    </sly>
 </div>

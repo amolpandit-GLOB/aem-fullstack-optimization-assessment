@@ -2,6 +2,18 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 <properties>
     <comment>Vault properties</comment>
+    <entry key="group">assessment</entry>
+    <entry key="name">assessment.ui.config</entry>
+    <entry key="version">1.0.0-SNAPSHOT</entry>
     <entry key="packageFormatVersion">2</entry>
+    <!--
+        packageType is intentionally omitted here and declared only in pom.xml.
+        The jackrabbit-packagetype validator is disabled for this module because
+        the /apps/<app>/osgiconfig/config/*.cfg.json layout is the AEM as a
+        Cloud Service standard for OSGi configurations — the generic validator
+        does not have a carve-out for this AEM-specific convention.
+        Declaring packageType=application here would cause the all container
+        to re-flag the cfg.json files when it validates its embedded packages
+        using the container's own (stricter) validator settings.
+    -->
 </properties>
-

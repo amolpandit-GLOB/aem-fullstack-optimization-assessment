@@ -6,5 +6,5 @@
           jcr:title="Assessment Home"
           cq:conf="/conf/assessment"
           cq:template="/conf/assessment/settings/wcm/templates/content-page"
-          sling:resourceType="core/wcm/components/page/v3/page"/>
+          sling:resourceType="wcm/foundation/components/page"/>
 

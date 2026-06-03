@@ -1,7 +1,73 @@
-/filters {
-    /0001 { /type "allow" /method "GET" /url "/content/*" }
-    /0010 { /type "allow" /url "/etc.clientlibs/*" }
-    /0020 { /type "allow" /url "/bin/*" }
-    /0030 { /type "allow" /url "/libs/granite/csrf/token.json" }
-}
+# =============================================================================
+# Dispatcher Allowlist — Assessment Project
+#
+# Philosophy: default-deny. Every rule below is an explicit allow for a known,
+# required path. Rules that were present in the legacy config but removed here:
+#
+#   /0020 "/bin/*" — exposes all Sling servlets under /bin to the internet.
+#     Only specific /bin paths required by the application should be listed.
+#     None are needed for this component; remove if truly unused.
+#
+#   /0001 "/content/*" with no extension or selector restriction — allows
+#     arbitrary selector/extension combinations that can bypass cache poisoning
+#     protections. Replaced by extension-scoped rules below.
+#
+# See DECISIONS.md § Dispatcher Hardening for full rationale.
+# =============================================================================
 
+/filters {
+
+    # -------------------------------------------------------------------------
+    # 0. Deny everything first (Dispatcher default-deny baseline).
+    #    This rule is implicit when no catch-all allow is present, but making
+    #    it explicit improves auditability.
+    # -------------------------------------------------------------------------
+    /0000 { /type "deny" /url "*" }
+
+    # -------------------------------------------------------------------------
+    # 1. Content pages — HTML only, no dangerous selectors.
+    #    Selectors are restricted to those the application actually uses.
+    #    Arbitrary selectors (e.g. .infinity.json, .1.json) are blocked.
+    # -------------------------------------------------------------------------
+    /0010 {
+        /type    "allow"
+        /method  "GET"
+        /url     "/content/assessment/*"
+        /extension "(html)"
+        /selectors "0"
+    }
+
+    # -------------------------------------------------------------------------
+    # 2. Client libraries — versioned static assets only.
+    #    The /etc.clientlibs proxy is the AEM CS-safe path for client libs.
+    # -------------------------------------------------------------------------
+    /0020 {
+        /type      "allow"
+        /method    "GET"
+        /url       "/etc.clientlibs/*"
+        /extension "(css|js|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot|ico|map)"
+    }
+
+    # -------------------------------------------------------------------------
+    # 3. CSRF token endpoint — required for Granite UI forms.
+    # -------------------------------------------------------------------------
+    /0030 {
+        /type   "allow"
+        /method "GET"
+        /url    "/libs/granite/csrf/token.json"
+    }
+
+    # -------------------------------------------------------------------------
+    # 4. Sling Model Exporter / component data endpoint — only if explicitly
+    #    needed by the frontend. Scoped to the assessment content tree and the
+    #    .model.json selector+extension pair only.
+    #    Commented out by default; enable if a decoupled consumer requires it.
+    # -------------------------------------------------------------------------
+    # /0040 {
+    #     /type      "allow"
+    #     /method    "GET"
+    #     /url       "/content/assessment/*"
+    #     /selectors "model"
+    #     /extension "json"
+    # }
+}

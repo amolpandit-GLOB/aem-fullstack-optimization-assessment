@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metatype:MetaData xmlns:metatype="http://www.osgi.org/xmlns/metatype/v1.2.0" localization="OSGI-INF/l10n/com.assessment.core.services.WeatherServiceConfiguration">
+  <OCD id="com.assessment.core.services.WeatherServiceConfiguration" name="Assessment - Weather Service Configuration" description="Tenant-scoped configuration for the Weather API integration">
+    <AD id="tenantId" type="String" name="Tenant ID" description="Unique tenant identifier used to select the correct service instance" default="default"/>
+    <AD id="apiEndpoint" type="String" name="API Endpoint" description="Weather API URL template. Use %s as city placeholder." default="https://goweather.xyz/weather/%s"/>
+    <AD id="apiKey" type="Password" name="API Key" description="Secret API key — never expose in source code or frontend" default=""/>
+    <AD id="cacheTtlSeconds" type="Integer" name="Cache TTL (seconds)" description="How long weather responses are cached server-side" default="300"/>
+    <AD id="connectTimeoutMs" type="Integer" name="Connect Timeout (ms)" default="5000"/>
+    <AD id="readTimeoutMs" type="Integer" name="Read Timeout (ms)" default="10000"/>
+  </OCD>
+  <Designate factoryPid="com.assessment.core.services.impl.WeatherServiceImpl">
+    <Object ocdref="com.assessment.core.services.WeatherServiceConfiguration"/>
+  </Designate>
+</metatype:MetaData>
